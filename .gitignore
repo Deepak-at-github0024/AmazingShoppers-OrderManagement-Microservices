@@ -8,3 +8,34 @@
 .DS_Store
 *.log
 application-secrets.yml
+*.evn
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+/amazing_shoppers_backup.sql
+
+# Maven
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Environment secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

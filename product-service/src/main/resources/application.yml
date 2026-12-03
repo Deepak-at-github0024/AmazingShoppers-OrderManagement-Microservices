@@ -3,19 +3,16 @@ spring:
     name: product-service
 
   datasource:
-    url: ${PRODUCT_DB_URL}
-    username: ${PRODUCT_DB_USERNAME}
+    url: ${PRODUCT_DB_URL:jdbc:mysql://localhost:3306/product_db}
+    username: ${PRODUCT_DB_USERNAME:root}
     password: ${PRODUCT_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
-      ddl-auto:  update
+      ddl-auto: validate
 
     show-sql: true
-
-   # properties:
-   #   hibernate:
-     #   format_sql: true
 
 server:
   port: 8082
@@ -23,4 +20,4 @@ server:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
